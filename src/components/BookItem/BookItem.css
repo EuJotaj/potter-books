@@ -1,0 +1,47 @@
+.book-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.book-item:hover {
+  border-color: var(--gold);
+  background: #fdf9ee;
+  transform: translateX(3px);
+}
+
+.book-item:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.book-item.selected {
+  border-color: var(--accent);
+  background: #fbeeee;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.book-item-title {
+  font-size: 0.95rem;
+}
+
+.book-item-year {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
