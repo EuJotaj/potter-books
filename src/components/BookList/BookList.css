@@ -6,3 +6,28 @@
   padding: 0;
   list-style: none;
 }
+
+/* Itens entram em sequência (50ms entre cada) quando a lista chega da API */
+.book-list li {
+  animation: item-in 300ms var(--ease-out) both;
+  animation-delay: calc(var(--index) * 50ms);
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-list li {
+    animation-name: item-fade;
+  }
+}
+
+@keyframes item-fade {
+  from {
+    opacity: 0;
+  }
+}

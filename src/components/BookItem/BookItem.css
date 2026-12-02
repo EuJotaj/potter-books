@@ -12,13 +12,22 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform 160ms var(--ease-out);
 }
 
-.book-item:hover {
-  border-color: var(--gold);
-  background: #fdf9ee;
-  transform: translateX(3px);
+.book-item:active {
+  transform: scale(0.98);
+}
+
+/* Hover só muda cor (texto que o usuário lê não se move) e só com mouse */
+@media (hover: hover) and (pointer: fine) {
+  .book-item:hover {
+    border-color: var(--gold);
+    background: #fdf9ee;
+  }
 }
 
 .book-item:focus-visible {
@@ -44,4 +53,17 @@
   color: var(--muted);
   font-size: 0.85rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-item {
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .book-item:active {
+    transform: none;
+  }
 }

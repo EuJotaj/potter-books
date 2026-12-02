@@ -3,7 +3,7 @@
   grid-template-columns: 220px 1fr;
   gap: 24px;
   align-items: start;
-  animation: card-in 0.25s ease-out;
+  animation: card-in 220ms var(--ease-out);
 }
 
 @keyframes card-in {
@@ -44,6 +44,7 @@
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 1.6rem;
   line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .meta {
@@ -56,6 +57,7 @@
 }
 
 .description {
+  max-width: 65ch;
   margin: 0 0 20px;
 }
 
@@ -68,10 +70,44 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    transform 160ms var(--ease-out);
 }
 
-.clear-button:hover {
-  background: #fbeeee;
+.clear-button:active {
+  transform: scale(0.97);
+}
+
+.clear-button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .clear-button:hover {
+    background: #fbeeee;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-card {
+    animation-name: card-fade;
+  }
+
+  .clear-button {
+    transition: background-color 150ms ease;
+  }
+
+  .clear-button:active {
+    transform: none;
+  }
+}
+
+@keyframes card-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 760px) {

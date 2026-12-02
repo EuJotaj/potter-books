@@ -4,8 +4,8 @@ import './BookList.css'
 function BookList({ books, selectedBook, onSelectBook }) {
   return (
     <ul className="book-list">
-      {books.map((book) => (
-        <li key={book.number}>
+      {books.map((book, index) => (
+        <li key={book.number} style={{ '--index': index }}>
           <BookItem
             book={book}
             isSelected={selectedBook?.number === book.number}
