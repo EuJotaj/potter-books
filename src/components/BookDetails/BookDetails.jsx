@@ -8,7 +8,7 @@ function BookCover({ src, title }) {
   if (!src || failed) {
     return (
       <div className="cover-placeholder" role="img" aria-label="Capa indisponível">
-        <span>Capa indisponível</span>
+        Capa indisponível
       </div>
     )
   }
@@ -25,24 +25,47 @@ function BookCover({ src, title }) {
 
 function BookDetails({ book, onClearSelection }) {
   if (!book) {
-    return <p className="hint">Selecione um livro para visualizar os detalhes.</p>
+    return (
+      <div className="library-card">
+        <header className="card-head">
+          <span className="call-number">Ficha em branco</span>
+        </header>
+        <p className="card-empty-text">Selecione um livro para visualizar os detalhes.</p>
+      </div>
+    )
   }
 
   return (
-    // key faz o card ser recriado a cada livro (reinicia a animação e o estado da capa)
-    <article className="book-card" key={book.number}>
-      <BookCover src={book.cover} title={book.title} />
-      <div className="book-info">
-        <h3>{book.title || 'Título não informado'}</h3>
-        <p className="meta">
-          <span>Ano de publicação: {getYear(book.releaseDate)}</span>
-          <span>Número de páginas: {book.pages ?? 'não informado'}</span>
-        </p>
-        <p className="description">{book.description || 'Descrição não disponível.'}</p>
-        <button type="button" className="clear-button" onClick={onClearSelection}>
-          Limpar seleção
-        </button>
+    // key recria a ficha a cada livro (reinicia a animação e o estado da capa)
+    <article className="library-card" key={book.number}>
+      <header className="card-head">
+        <span className="call-number">HP {book.number ?? '?'}</span>
+        <span className="card-stamp">Publicado em {getYear(book.releaseDate)}</span>
+      </header>
+
+      <div className="card-body">
+        <BookCover src={book.cover} title={book.title} />
+
+        <div className="card-fields">
+          <h2 className="card-title">{book.title || 'Título não informado'}</h2>
+          <dl>
+            <div>
+              <dt>Ano de publicação</dt>
+              <dd>{getYear(book.releaseDate)}</dd>
+            </div>
+            <div>
+              <dt>Número de páginas</dt>
+              <dd>{book.pages ?? 'não informado'}</dd>
+            </div>
+          </dl>
+        </div>
       </div>
+
+      <p className="card-description">{book.description || 'Descrição não disponível.'}</p>
+
+      <button type="button" className="clear-button" onClick={onClearSelection}>
+        Limpar seleção
+      </button>
     </article>
   )
 }

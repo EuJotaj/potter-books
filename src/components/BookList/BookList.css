@@ -1,33 +1,55 @@
-.book-list {
+/*
+ * Cada linha da estante tem 280px de livros + 18px de prateleira.
+ * O fundo desenha uma tábua no vão entre as linhas (row-gap).
+ */
+.shelf {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 18px 3px;
+  height: auto;
   margin: 0;
-  padding: 0;
+  padding: 0 18px;
   list-style: none;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 280px,
+    var(--wood) 280px,
+    var(--wood-dark) 298px
+  );
+  background-size: 100% 298px;
 }
 
-/* Itens entram em sequência (50ms entre cada) quando a lista chega da API */
-.book-list li {
-  animation: item-in 300ms var(--ease-out) both;
+.shelf li {
+  display: flex;
+  align-items: flex-end;
+  height: 280px;
+  animation: spine-in 320ms var(--ease-out) both;
   animation-delay: calc(var(--index) * 50ms);
 }
 
-@keyframes item-in {
+/* Único momento coreografado: os volumes chegam à prateleira em sequência */
+@keyframes spine-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(16px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .book-list li {
-    animation-name: item-fade;
+  .shelf li {
+    animation-name: spine-fade;
   }
 }
 
-@keyframes item-fade {
+@keyframes spine-fade {
   from {
     opacity: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .shelf {
+    padding: 0 10px;
   }
 }

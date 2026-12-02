@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import BookList from './components/BookList/BookList.jsx'
 import BookDetails from './components/BookDetails/BookDetails.jsx'
 import './App.css'
@@ -11,6 +11,20 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [searched, setSearched] = useState(false)
+  const detailsRef = useRef(null)
+
+  function selecionarLivro(book) {
+    setSelectedBook(book)
+
+    // Em telas estreitas a ficha fica abaixo da estante: rola até ela
+    if (window.matchMedia('(max-width: 900px)').matches) {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      detailsRef.current?.scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'start',
+      })
+    }
+  }
 
   async function buscarLivros() {
     setLoading(true)
@@ -50,7 +64,10 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>Catálogo de Livros — Harry Potter</h1>
+        <div>
+          <h1>Catálogo de Livros — Harry Potter</h1>
+          <p className="subtitle">Acervo da biblioteca de Hogwarts, consultado na PotterAPI.</p>
+        </div>
         <button
           type="button"
           className="search-button"
@@ -67,25 +84,25 @@ function App() {
       </div>
 
       <main className="content">
-        <section className="panel list-panel" aria-label="Lista de livros">
-          <h2 className="panel-title">Livros</h2>
+        <section className="shelf-area" aria-label="Lista de livros">
           {!searched && (
-            <p className="hint">Clique em “Buscar Livros” para carregar o catálogo.</p>
+            <p className="shelf-hint">
+              A estante está vazia. Clique em Buscar Livros para trazer os volumes.
+            </p>
           )}
           {searched && !loading && !error && books.length === 0 && (
-            <p className="hint">Nenhum livro foi encontrado.</p>
+            <p className="shelf-hint">A API não devolveu nenhum livro. Tente buscar novamente.</p>
           )}
           {books.length > 0 && (
             <BookList
               books={books}
               selectedBook={selectedBook}
-              onSelectBook={setSelectedBook}
+              onSelectBook={selecionarLivro}
             />
           )}
         </section>
 
-        <section className="panel details-panel" aria-label="Detalhes do livro">
-          <h2 className="panel-title">Detalhes</h2>
+        <section className="details-area" aria-label="Detalhes do livro" ref={detailsRef}>
           <BookDetails
             book={selectedBook}
             onClearSelection={() => setSelectedBook(null)}

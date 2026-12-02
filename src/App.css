@@ -1,13 +1,21 @@
 :root {
-  --bg: #f5efe3;
-  --surface: #fffdf8;
-  --ink: #2a1e17;
-  --muted: #6b5a4c;
-  --accent: #7f1d1d;
-  --accent-hover: #991b1b;
-  --gold: #c9a227;
-  --border: #e3d7c1;
-  --radius: 12px;
+  /* Paleta: parede da biblioteca à noite, madeira da estante e ficha de empréstimo */
+  --wall: #19212f;
+  --wall-deep: #0f141d;
+  --parchment: #eadfc2;
+  --parchment-muted: #a9a28f;
+  --wood: #5b3b22;
+  --wood-dark: #3a2414;
+  --foil: #d6b569;
+  --manila: #ecdca7;
+  --ink: #2b2420;
+  --ink-muted: #6a5d4c;
+  --rule-blue: rgba(86, 122, 176, 0.45);
+  --rule-red: #c1463a;
+  --stamp: #5b3d8e;
+
+  --font-display: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  --font-type: 'Courier Prime', 'Courier New', monospace;
 
   /* Curvas de easing (Emil Kowalski — emil-design-eng) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -21,131 +29,134 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--wall);
+  color: var(--parchment);
+  font-family: var(--font-display);
+  font-size: 18px;
   line-height: 1.5;
 }
 
 .app {
-  max-width: 1100px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 40px 20px 56px;
+  padding: 48px 24px 72px;
 }
 
+/* Cabeçalho */
 .app-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 24px;
-  border-bottom: 3px double var(--gold);
+  gap: 20px 32px;
 }
 
 .app-header h1 {
   margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.6rem, 4vw, 2.3rem);
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  color: var(--parchment-muted);
+  font-style: italic;
 }
 
 .search-button {
-  padding: 14px 32px;
-  border: none;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  padding: 12px 26px;
+  border: 1px solid #f0d791;
+  border-radius: 4px;
+  background: var(--foil);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(127, 29, 29, 0.25);
+  box-shadow:
+    inset 0 -3px 0 rgba(0, 0, 0, 0.22),
+    0 8px 20px rgba(0, 0, 0, 0.35);
   transition:
     background-color 150ms ease,
     opacity 150ms ease,
     transform 160ms var(--ease-out);
 }
 
-/* Feedback de clique: o botão "afunda" levemente */
 .search-button:active:not(:disabled) {
   transform: scale(0.97);
 }
 
-/* Hover só em dispositivos com mouse */
-@media (hover: hover) and (pointer: fine) {
-  .search-button:hover:not(:disabled) {
-    background: var(--accent-hover);
-  }
-}
-
 .search-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+  opacity: 0.55;
+  cursor: progress;
 }
 
 .search-button:focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 2px solid var(--parchment);
   outline-offset: 3px;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .search-button:hover:not(:disabled) {
+    background: #e3c47b;
+  }
+}
+
+/* Carregamento e erro */
 .feedback {
-  min-height: 24px;
-  margin: 16px 0;
+  min-height: 28px;
+  margin: 28px 0 20px;
+  font-family: var(--font-type);
+  font-size: 1rem;
 }
 
 .feedback p {
   margin: 0;
-  padding: 12px 16px;
-  border-radius: 8px;
-  animation: feedback-in 200ms var(--ease-out);
-}
-
-@keyframes feedback-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
+  animation: fade 200ms ease;
 }
 
 .loading {
-  background: #fdf6dc;
-  border: 1px solid var(--gold);
+  color: var(--parchment-muted);
 }
 
 .error {
-  background: #fde8e8;
-  border: 1px solid #e3a3a3;
-  color: var(--accent);
-  font-weight: 600;
+  padding: 10px 14px;
+  border-left: 3px solid var(--rule-red);
+  background: rgba(193, 70, 58, 0.14);
+  color: #f3c2b6;
 }
 
+/* Estante + ficha */
 .content {
   display: grid;
-  grid-template-columns: minmax(260px, 1fr) 2fr;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 40px;
   align-items: start;
 }
 
-.panel {
-  min-height: 320px;
-  padding: 20px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+.shelf-area {
+  min-height: 316px;
+  padding: 24px 0 0;
+  border: 14px solid var(--wood);
+  border-bottom-width: 18px;
+  border-bottom-color: var(--wood-dark);
+  background: var(--wall-deep);
+  box-shadow: inset 0 14px 24px rgba(0, 0, 0, 0.55);
 }
 
-.panel-title {
-  margin: 0 0 16px;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
+.shelf-hint {
+  max-width: 34ch;
+  margin: 96px auto 0;
+  color: var(--parchment-muted);
+  font-style: italic;
+  text-align: center;
 }
 
-.hint {
-  margin: 0;
-  color: var(--muted);
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -158,34 +169,30 @@ body {
   .search-button:active:not(:disabled) {
     transform: none;
   }
-
-  .feedback p {
-    animation-name: fade;
-  }
 }
 
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-}
-
-@media (max-width: 760px) {
-  .app {
-    padding-top: 24px;
-  }
-
-  .app-header {
-    flex-direction: column;
-    align-items: stretch;
-    text-align: center;
-  }
-
+@media (max-width: 900px) {
   .content {
     grid-template-columns: 1fr;
   }
+}
 
-  .panel {
-    min-height: 0;
+@media (max-width: 560px) {
+  .app {
+    padding: 28px 16px 56px;
   }
+
+  .search-button {
+    width: 100%;
+  }
+
+  .shelf-area {
+    padding: 18px 0 0;
+    border-width: 10px;
+    border-bottom-width: 18px;
+  }
+}
+
+.details-area {
+  scroll-margin-top: 16px;
 }
